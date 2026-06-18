@@ -1,0 +1,16 @@
+import requests
+from requests.auth import HTTPBasicAuth
+
+JIRA_URL = "https://gotofoods.atlassian.net"
+EMAIL = "con_rsuresh01@gotofoods.com"
+API_TOKEN = "ATATT3xFfGF0LXxz6HmUh8FH8ZcKDXp7S7m4ep3WCReyJUIZmRT-8Hqujv-HDiy3ieQ2zlO7BQ_Y4Q8KyGyuJQFpXerBuiuUKYe_4dsSglEjCku4uD8rWzLJlYLz4gwcrLFHuUtc1rs_TrdI0zws_HrEdDd9gL5HWOtNRfGCpgivkpBetcVIkes=25F94828"
+
+
+response = requests.get(
+    f"{JIRA_URL}/rest/servicedeskapi/assets/workspace",
+    headers={"Accept": "application/json"},
+    auth=HTTPBasicAuth(EMAIL, API_TOKEN),
+)
+
+print(response.status_code)
+print(response.text)
